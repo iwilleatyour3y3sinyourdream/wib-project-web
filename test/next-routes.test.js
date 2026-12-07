@@ -11,4 +11,16 @@ test('canonical navigation has no missing destinations', () => {
   const source = read('components/site-nav/site-nav.tsx');
   for (const route of ['/', '/dokumentasi', '/sosial', '/coratcoret', '/game', '/akun']) assert.match(source, new RegExp(route.replace('/', '\\/')));
 });
-test('new shell does not use desktop-only fixed width', () => assert.doesNotMatch(read('app/globals.css'), /width:\s*1200px|width:\s*1000px/));
+test('new shell uses the XP desktop language', () => {
+  const shell = read('components/xp-shell/xp-shell.tsx');
+  assert.match(shell, /xp-titlebar/);
+  assert.match(shell, /xp-taskbar/);
+  assert.match(shell, /xp-window-controls/);
+  assert.match(read('app/globals.css'), /#0879c9|xp-window/);
+});
+test('legacy HTML fixtures are organized outside the app root', () => {
+  for (const file of ['index.html', 'documentation.html', 'social.html', 'login.html']) {
+    assert.equal(exists(`legacy/pages/${file}`), true, file);
+    assert.equal(exists(file), false, `${file} should not remain in root`);
+  }
+});

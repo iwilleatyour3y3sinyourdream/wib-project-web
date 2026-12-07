@@ -4,6 +4,7 @@ import fs from "fs";
 import path from "path";
 
 const ROOT = process.cwd();
+const LEGACY_ROOT = path.join(ROOT, "legacy", "pages");
 const HTML = ["index.html", "documentation.html", "social.html", "login.html"];
 const EXISTING = new Set(HTML);
 
@@ -16,7 +17,7 @@ function assert(cond, msg) {
 }
 
 function read(name) {
-  return fs.readFileSync(path.join(ROOT, name), "utf8");
+  return fs.readFileSync(path.join(LEGACY_ROOT, name), "utf8");
 }
 
 // Ambil semua href dari tag <a>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { SiteNav } from '../components/site-nav/site-nav';
+import { XpShell } from '../components/xp-shell/xp-shell';
 import { SmoothScroll } from '../components/smooth-scroll/smooth-scroll';
 import './globals.css';
 
@@ -13,11 +13,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="id">
       <body>
-        <div className="site-frame">
-          <SiteNav />
-          <main className="site-main">{children}</main>
-          <footer className="site-footer"><small>WIB, ruang bersama untuk cerita Informatika.</small></footer>
-        </div>
+        <XpShell>{children}</XpShell>
         <SmoothScroll />
       </body>
     </html>
