@@ -1,0 +1,13 @@
+:root {
+  --wib-navy: #11152f;
+  --wib-cream: #fff4d6;
+  --wib-cyan: #55e6e0;
+  --wib-coral: #ff7468;
+  --wib-ink: #17152a;
+  --wib-line: #17152a;
+  --wib-shadow: 5px 5px 0 var(--wib-ink);
+  --wib-radius: 10px;
+  --wib-max: 1180px;
+  --wib-display: "Trebuchet MS", Arial, sans-serif;
+  --wib-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
