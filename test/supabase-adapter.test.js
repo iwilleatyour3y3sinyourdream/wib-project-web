@@ -150,6 +150,25 @@ async function run() {
   const successes = [res1, res2].filter((x) => x.ok).length;
   assert(successes === 1, "concurrent sign-up email sama: hanya satu berhasil");
 
+  console.log("\n== Task 4: validation ==");
+  const invalidCaption = await adapter.createPost({ image: "photo.png", caption: "" });
+  assert(!invalidCaption.ok && invalidCaption.error === "invalid_caption", "caption kosong ditolak");
+  const invalidImage = await adapter.createPost({ image: "", caption: "Caption valid" });
+  assert(!invalidImage.ok && invalidImage.error === "invalid_image", "gambar kosong ditolak");
+  const oversizedImage = await adapter.createPost({ image: { name: "large.png", size: 6 * 1024 * 1024, type: "image/png" }, caption: "Caption valid" });
+  assert(!oversizedImage.ok && oversizedImage.error === "image_too_large", "gambar oversized ditolak");
+
+  console.log("\n== Task 4: owner and object boundary ==");
+  const ownPost = await adapter.createPost({ image: { name: "photo.png", size: 1024, type: "image/png" }, caption: "Post pemilik" });
+  assert(ownPost.ok, "post dengan gambar valid berhasil dibuat");
+  await adapter.signIn("b@contoh.com", "sandi123");
+  const otherEdit = await adapter.updatePostCaption(ownPost.post.id, "Diubah orang lain");
+  assert(!otherEdit.ok && otherEdit.error === "forbidden", "akun lain tidak bisa mengubah caption");
+  const otherDelete = await adapter.deletePost(ownPost.post.id);
+  assert(!otherDelete.ok && otherDelete.error === "forbidden", "akun lain tidak bisa menghapus post");
+  const otherLike = await adapter.setPostLike(ownPost.post.id, true);
+  assert(otherLike.ok && otherLike.likeCount === 1, "akun lain bisa like tanpa mengambil kepemilikan");
+
   console.log(`\nHasil: ${passed} lulus, ${failed} gagal`);
   process.exitCode = failed > 0 ? 1 : 0;
 }

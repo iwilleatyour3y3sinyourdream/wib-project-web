@@ -98,6 +98,26 @@ export function createWibAdapter({ storage }) {
     async createPost({ image, caption }) {
       const user = getCurrentUser();
       if (!user) return { ok: false, error: "unauthenticated" };
+      if (typeof caption !== "string" || caption.trim() === "") {
+        return { ok: false, error: "invalid_caption" };
+      }
+      if (caption.length > 2000) {
+        return { ok: false, error: "caption_too_long" };
+      }
+      if (!image || (typeof image === "string" && image.trim() === "")) {
+        return { ok: false, error: "invalid_image" };
+      }
+      if (typeof image === "object") {
+        if (typeof image.size !== "number" || image.size <= 0) {
+          return { ok: false, error: "invalid_image" };
+        }
+        if (image.size > 5 * 1024 * 1024) {
+          return { ok: false, error: "image_too_large" };
+        }
+        if (typeof image.type === "string" && !image.type.startsWith("image/")) {
+          return { ok: false, error: "invalid_image_type" };
+        }
+      }
       const post = {
         id: uid(),
         author_id: user.id,
