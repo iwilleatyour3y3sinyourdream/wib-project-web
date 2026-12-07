@@ -1,0 +1,25 @@
+{
+  "name": "wib",
+  "version": "1.0.0",
+  "description": "Situs komunitas web untuk mahasiswa Informatika di Universitas Mercu Buana Yogyakarta. Rilis awal: beranda, dokumentasi, feed sosial, dan alur akun. Paint dan game kecil ditunda.",
+  "main": "js/app.js",
+  "type": "module",
+  "scripts": {
+    "test": "node test/verify-links.js && node test/supabase-adapter.test.js",
+    "dev": "echo \"Buka index.html di browser secara langsung (server statis opsional)\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iwilleatyour3y3sinyourdream/wib-project-web.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/iwilleatyour3y3sinyourdream/wib-project-web/issues"
+  },
+  "homepage": "https://github.com/iwilleatyour3y3sinyourdream/wib-project-web#readme",
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.49.0"
+  }
+}

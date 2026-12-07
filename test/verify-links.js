@@ -1,7 +1,7 @@
 // Verifikasi statis: setiap navigasi dan interaksi harus memiliki tujuan nyata (R-24, R-26).
 // Dijalankan dengan: node test/verify-links.js
-const fs = require("fs");
-const path = require("path");
+import fs from "fs";
+import path from "path";
 
 const ROOT = process.cwd();
 const HTML = ["index.html", "documentation.html", "social.html", "login.html"];
