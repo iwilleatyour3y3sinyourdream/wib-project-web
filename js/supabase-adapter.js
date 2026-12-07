@@ -177,6 +177,42 @@ export function createWibAdapter({ storage }) {
       return { ok: true };
     },
 
+    async requestPasswordReset(email) {
+      // Tidak reveal apakah email terdaftar (security best practice).
+      const users = get(USERS_KEY, []);
+      const user = users.find((u) => u.email === email);
+      if (!user) {
+        return { ok: true };
+      }
+      return { ok: true };
+    },
+
+    async updateProfile({ display_name }) {
+      const user = getCurrentUser();
+      if (!user) return { ok: false, error: "unauthenticated" };
+      if (display_name === undefined || display_name === null || display_name.trim() === "") {
+        return { ok: false, error: "invalid_display_name" };
+      }
+      const name = display_name.trim();
+      const profiles = get(PROFILES_KEY, []);
+      const idx = profiles.findIndex((p) => p.user_id === user.id);
+      if (idx === -1) {
+        const profile = {
+          id: uid(),
+          user_id: user.id,
+          display_name: name,
+          avatar_url: null,
+          created_at: now(),
+        };
+        profiles.push(profile);
+        set(PROFILES_KEY, profiles);
+        return { ok: true, profile };
+      }
+      profiles[idx].display_name = name;
+      set(PROFILES_KEY, profiles);
+      return { ok: true, profile: profiles[idx] };
+    },
+
     async setPostLike(postId, liked) {
       const user = getCurrentUser();
       if (!user) return { ok: false, error: "unauthenticated" };

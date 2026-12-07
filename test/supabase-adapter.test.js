@@ -30,6 +30,10 @@ function reset() {
   return s;
 }
 
+function getProfiles(storage) {
+  return JSON.parse(storage.getItem("wib_profiles") || "[]");
+}
+
 async function run() {
   const s = reset();
   const adapter = createWibAdapter({ storage: s });
@@ -116,6 +120,35 @@ async function run() {
   await adapter.signIn("c@contoh.com", "sandi123");
   const likeC = await adapter.setPostLike(postId, true);
   assert(likeC.ok && likeC.likeCount === 1, "user lain bisa like post sendiri");
+
+  console.log("\n== Auth: requestPasswordReset ==");
+  r = await adapter.requestPasswordReset("a@contoh.com");
+  assert(r.ok, "requestPasswordReset untuk email terdaftar berhasil");
+  r = await adapter.requestPasswordReset("tidakada@contoh.com");
+  assert(r.ok && r.error === undefined, "requestPasswordReset tidak reveal apakah email terdaftar");
+
+  console.log("\n== Profile: upsert on sign-up ==");
+  const profiles = getProfiles(s);
+  const profA = profiles.find((p) => p.user_id === me.id);
+  assert(profA, "profil dibuat otomatis saat sign-up");
+  assert(profA.display_name === null, "display_name awal null");
+
+  console.log("\n== Profile: update display name ==");
+  await adapter.signIn("a@contoh.com", "sandi123");
+  r = await adapter.updateProfile({ display_name: "Asep" });
+  assert(r.ok && r.profile.display_name === "Asep", "pemilik bisa update display_name");
+  const profA2 = getProfiles(s).find((p) => p.user_id === me.id);
+  assert(profA2.display_name === "Asep", "display_name tersimpan");
+
+  r = await adapter.updateProfile({ display_name: "" });
+  assert(!r.ok && r.error === "invalid_display_name", "display_name kosong ditolak");
+
+  console.log("\n== Auth: concurrent sign-up ==");
+  const r1 = adapter.signUp("d@contoh.com", "sandi123");
+  const r2 = adapter.signUp("d@contoh.com", "sandi123");
+  const [res1, res2] = await Promise.all([r1, r2]);
+  const successes = [res1, res2].filter((x) => x.ok).length;
+  assert(successes === 1, "concurrent sign-up email sama: hanya satu berhasil");
 
   console.log(`\nHasil: ${passed} lulus, ${failed} gagal`);
   process.exitCode = failed > 0 ? 1 : 0;
