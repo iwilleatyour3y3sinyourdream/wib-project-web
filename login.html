@@ -37,21 +37,28 @@
   <p>Pendaftaran terbuka. WIB tidak mengklaim bahwa identitas kampus diverifikasi.</p>
 
   <div class="card">
-    <form id="auth-form" data-wib-placeholder>
+    <div id="auth-state" style="display:none;">
+      <p id="auth-welcome">Halo, <span id="auth-user"></span></p>
+      <button type="button" id="auth-logout" class="button" data-wib-behavior="auth-logout">Keluar</button>
+    </div>
+    <form id="auth-form">
       <div class="form-grid">
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="nama@contoh.com" required disabled>
+        <input type="email" id="email" name="email" placeholder="nama@contoh.com" required>
 
         <label for="password">Kata sandi</label>
-        <input type="password" id="password" name="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required disabled>
+        <input type="password" id="password" name="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required>
 
-        <label for="display-name">Nama tampilan</label>
-        <input type="text" id="display-name" name="display-name" placeholder="Nama Anda" disabled>
+        <label for="display-name">Nama tampilan (hanya saat daftar)</label>
+        <input type="text" id="display-name" name="display-name" placeholder="Nama Anda">
 
-        <button type="submit" class="button primary" disabled data-wib-placeholder>Buat akun / Masuk</button>
+        <button type="submit" class="button primary">Buat akun / Masuk</button>
       </div>
-      <p style="font-size:0.85rem;color:var(--wib-text-soft);margin-top:0.5rem;">Autentikasi belum tersambung ke penyedia. Login, daftar, dan pemulihan kata sandi akan diaktifkan setelah penyedia gratis diverifikasi dan disetujui.</p>
-      <p><a href="#">Lupa kata sandi?</a> — placeholder, belum berfungsi.</p>
+      <div id="auth-msg" style="margin-top:0.75rem;font-size:0.85rem;"></div>
+      <p style="font-size:0.8rem;color:var(--wib-text-soft);margin-top:0.75rem;">
+        Prototipe lokal (simulasi). Autentikasi nyata menggunakan Supabase setelah project hosted disiapkan dan disetujui.
+      </p>
+      <button type="button" id="auth-reset" data-wib-behavior="auth-reset" style="margin-top:0.5rem;font-size:0.85rem;background:none;border:none;color:var(--wib-accent-3);cursor:pointer;text-decoration:underline;">Lupa kata sandi?</button>
     </form>
   </div>
 
@@ -74,6 +81,83 @@
 </footer>
 
 <script type="module" src="js/app.js"></script>
+<script type="module">
+  import { createWibAdapter } from "./supabase-adapter.js";
+
+  const adapter = createWibAdapter({ storage: localStorage });
+  const form = document.getElementById("auth-form");
+  const state = document.getElementById("auth-state");
+  const welcome = document.getElementById("auth-welcome");
+  const userName = document.getElementById("auth-user");
+  const logoutBtn = document.getElementById("auth-logout");
+  const msg = document.getElementById("auth-msg");
+  const resetBtn = document.getElementById("auth-reset");
+
+  function show(msgText, type = "info") {
+    msg.textContent = msgText;
+    msg.style.color = type === "error" ? "var(--wib-error)" : type === "success" ? "var(--wib-success)" : "var(--wib-text-soft)";
+  }
+
+  async function refreshState() {
+    const user = await adapter.getCurrentUser();
+    if (user) {
+      form.style.display = "none";
+      state.style.display = "block";
+      userName.textContent = user.email;
+      show("Anda sudah masuk.", "success");
+    } else {
+      form.style.display = "block";
+      state.style.display = "none";
+      show("");
+    }
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+    const displayName = document.getElementById("display-name").value.trim();
+
+    try {
+      let result;
+      if (displayName) {
+        result = await adapter.signUp(email, password);
+        if (result.ok) {
+          await adapter.updateProfile({ display_name: displayName });
+          show("Akun dibuat dan Anda masuk.", "success");
+        } else {
+          show(result.error === "user_exists" ? "Email sudah terdaftar. Silakan masuk." : "Gagal membuat akun.", "error");
+          return;
+        }
+      } else {
+        result = await adapter.signIn(email, password);
+        if (!result.ok) {
+          show("Email atau kata sandi salah.", "error");
+          return;
+        }
+        show("Selamat datang kembali.", "success");
+      }
+      await refreshState();
+      form.reset();
+    } catch (err) {
+      show("Terjadi kesalahan: " + err.message, "error");
+    }
+  });
+
+  logoutBtn.addEventListener("click", async () => {
+    await adapter.signOut();
+    await refreshState();
+  });
+
+  resetBtn.addEventListener("click", async () => {
+    const email = document.getElementById("email").value.trim();
+    if (!email) { show("Masukkan email terlebih dahulu.", "error"); return; }
+    await adapter.requestPasswordReset(email);
+    show("Jika email terdaftar, instruksi pemulihan akan dikirim (prototipe).", "info");
+  });
+
+  refreshState();
+</script>
 <script>
   document.querySelector(".menu-btn").addEventListener("click", () => {
     const expanded = this.getAttribute("aria-expanded") === "true";
