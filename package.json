@@ -5,8 +5,8 @@
   "main": "js/app.js",
   "type": "module",
   "scripts": {
-    "test": "node test/verify-links.js && node test/supabase-adapter.test.js",
-    "dev": "echo \"Buka index.html di browser secara langsung (server statis opsional)\""
+    "test": "node test/verify-links.js && node test/supabase-adapter.test.js && node test/local-api.test.js",
+    "dev": "node server/local-api.js"
   },
   "repository": {
     "type": "git",

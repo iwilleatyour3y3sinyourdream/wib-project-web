@@ -4,20 +4,30 @@ Situs komunitas web untuk mahasiswa Informatika di Universitas Mercu Buana Yogya
 
 ## Status (penting)
 
-Ini adalah **build lokal untuk verifikasi antarmuka**. Backend (autentikasi, database, penyimpanan gambar) dan hosting publik **belum dipilih dan belum di-aktifkan**. Login, daftar, unggah gambar, dan feed postingan masih ditampilkan sebagai antarmuka placeholder dengan penjelasan, tidak dirakir dan tidak tiruan.
+Ini adalah **build lokal**. Backend lokal menggunakan Node.js + SQLite dan penyimpanan gambar di folder `data/uploads/`. Supabase tetap menjadi target migrasi setelah fitur lokal selesai. Belum ada project Supabase, billing, atau deployment publik.
+
+Data lokal dibuat saat server pertama kali berjalan. Jangan memasukkan password asli atau data pribadi penting ke build pengembangan ini.
 
 Tidak ada akun layanan, kartu pembayaran, billing, domain, atau deployment publik yang dibuat.
 
 ## Jalankan lokal
 
-Tanpa instalasi dependensi:
+Gunakan Node.js 22.5+ (proyek ini memakai `node:sqlite`):
 
-1. Buka `index.html` langsung dari browser, atau
-2. Jalankan server statis sederhana:
-   ```powershell
-   python -m http.server 8000
-   ```
-   lalu buka `http://localhost:8000`.
+```powershell
+npm run dev
+```
+
+Lalu buka `http://localhost:8000`.
+
+Database SQLite dibuat di `data/wib.sqlite`, dan gambar lokal di `data/uploads/`. Untuk menjalankan di port lain:
+
+```powershell
+$env:PORT=8080
+npm run dev
+```
+
+Export database lokal tersedia melalui endpoint `POST /api/export`.
 
 Semua halaman: `index.html` (beranda), `documentation.html`, `social.html`, `login.html`.
 
