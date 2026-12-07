@@ -1,6 +1,6 @@
 # WIB — Waktu Informatika Bersama
 
-Situs komunitas web untuk mahasiswa Informatika di Universitas Mercu Buana Yogyakarta. Rilis awal: beranda, dokumentasi, feed sosial, dan alur akun. Paint dan game kecil ditunda.
+Situs komunitas web untuk mahasiswa Informatika di Universitas Mercu Buana Yogyakarta. Build lokal saat ini memiliki route Home, Dokumentasi, Sosial, Coratcoret, Game, dan Akun.
 
 ## Status (penting)
 
@@ -14,22 +14,23 @@ Tidak ada akun layanan, kartu pembayaran, billing, domain, atau deployment publi
 
 Gunakan Node.js 22.5+ (proyek ini memakai `node:sqlite`):
 
+Jalankan API SQLite dan UI Next di dua terminal:
+
+```powershell
+npm run dev:api
+```
+
+API tersedia di `http://localhost:8000`.
+
 ```powershell
 npm run dev
 ```
 
-Lalu buka `http://localhost:8000`.
+UI Next tersedia di `http://localhost:3000`. Set `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000` jika UI perlu membaca API dari port berbeda.
 
-Database SQLite dibuat di `data/wib.sqlite`, dan gambar lokal di `data/uploads/`. Untuk menjalankan di port lain:
+Database SQLite dibuat di `data/wib.sqlite`, dan gambar lokal di `data/uploads/`. Export database lokal tersedia melalui endpoint `POST /api/export`.
 
-```powershell
-$env:PORT=8080
-npm run dev
-```
-
-Export database lokal tersedia melalui endpoint `POST /api/export`.
-
-Semua halaman: `index.html` (beranda), `documentation.html`, `social.html`, `login.html`.
+Route Next canonical: `/`, `/dokumentasi`, `/sosial`, `/coratcoret`, `/game`, dan `/akun`. Halaman HTML lama tetap disimpan sementara sebagai fixture kompatibilitas.
 
 ## Tes
 
