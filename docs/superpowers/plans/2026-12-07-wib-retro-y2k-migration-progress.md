@@ -26,3 +26,10 @@ Native execution of `docs/superpowers/plans/2026-12-07-wib-retro-y2k-migration.m
 - Existing suite: 69 static checks, 40 adapter checks, 7 local API checks, 0 failures.
 - Migration suite: 18 Node tests, 0 failures.
 - Next production build: successful; routes `/`, `/dokumentasi`, `/sosial`, `/coratcoret`, `/game`, and `/akun` generated.
+
+## Final review
+
+- Reviewer requested changes for discarded auth tokens, incorrect default API origin, misleading Paint persistence copy, touch pointer handling, unclear account labels, and browser exposure of export.
+- Fixed: in-memory session token propagation, default API base `http://localhost:8000`, honest temporary Paint copy, pointer capture/cancel handling with `touch-action: none`, Indonesian account labels, and removed browser `exportData()` exposure.
+- Verification after fixes: targeted 7 tests passed, existing 69 + 40 + 7 checks passed, and Next production build passed.
+- Minor deferred: Game remains a simple local counter rather than a timed moving-target game; Next navigation uses plain anchors; browser-level click-through and touch tests still require manual QA.
