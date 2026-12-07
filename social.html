@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sosial — WIB</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="wib-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand">WIB</a>
+    <button class="menu-btn" type="button" data-wib-behavior="mobile-toggle" aria-expanded="false" aria-controls="mobile-menu">&#9776;</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="documentation.html">Dokumentasi</a></li>
+      <li><a href="login.html">Masuk</a></li>
+    </ul>
+  </div>
+  <ul class="mobile-menu" id="mobile-menu">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="documentation.html">Dokumentasi</a></li>
+    <li><a href="login.html">Masuk</a></li>
+  </ul>
+</header>
+
+<div id="wib-intro-backdrop">
+  <div id="wib-intro">
+    <h2>Selamat datang di WIB</h2>
+    <p>Komunitas web untuk mahasiswa Informatika, Universitas Mercu Buana Yogyakarta. Postingan gambar dengan caption, dan alur akun. Tidak ada klaim verifikasi kampus.</p>
+    <button id="wib-intro-skip" type="button" data-wib-behavior="intro-skip">Lewati</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <h1>Feed Sosial</h1>
+  <p>Feed postingan gambar dengan caption, ditampilkan secara kronologis. Hitungan view dihitung sekali per postingan dalam setiap respons feed yang berhasil (bukan hitungan pengunjung unik). Like memerlukan akun dan idemen per akun per postingan.</p>
+
+  <div class="card">
+    <h2>Buat postingan</h2>
+    <form id="composer" data-wib-placeholder>
+      <label for="caption">Caption</label>
+      <textarea id="caption" rows="3" placeholder="Tulis caption&#8230;" disabled></textarea>
+      <label for="image">Gambar</label>
+      <input type="file" id="image" accept="image/*" disabled>
+      <button type="submit" class="button primary" disabled data-wib-placeholder>Buat postingan</button>
+      <p style="font-size:0.85rem;color:var(--wib-text-soft);margin-top:0.5rem;">Unggah belum diaktifkan. Menunggu batas ukuran/format, retensi, moderasi, kebijakan privasi, ketentuan, dan kontak disetujui pemilik.</p>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Postingan</h2>
+    <div id="feed">
+      <div class="empty">
+        <h3>Belum ada postingan</h3>
+        <p>Feed kosong karena backend belum tersambung dan unggah belum diaktifkan. Tidak ada postingan atau hitungan yang dirakit di sini.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>WIB — komunitas mahasiswa Informatika UMBY.</p>
+    <p><a href="index.html">Beranda</a> &middot; <a href="documentation.html">Dokumentasi</a> &middot; <a href="login.html">Masuk</a></p>
+    <p style="font-size:0.8rem;color:var(--wib-text-soft);">Mode pengembangan lokal. Backend dan penyimpanan belum dipilih.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+<script>
+  document.querySelector(".menu-btn").addEventListener("click", () => {
+    const expanded = this.getAttribute("aria-expanded") === "true";
+    this.setAttribute("aria-expanded", String(!expanded));
+    document.getElementById("mobile-menu").classList.toggle("open", !expanded);
+  });
+</script>
+</body>
+</html>
