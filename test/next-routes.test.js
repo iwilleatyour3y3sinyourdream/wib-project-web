@@ -18,6 +18,13 @@ test('new shell uses the XP desktop language', () => {
   assert.match(shell, /xp-window-controls/);
   assert.match(read('app/globals.css'), /#0879c9|xp-window/);
 });
+test('static GitHub Pages deployment is configured for the repository subpath', () => {
+  const config = read('next.config.ts');
+  assert.match(config, /output:\s*['\"]export['\"]/);
+  assert.match(config, /basePath/);
+  assert.match(read('.github/workflows/deploy-pages.yml'), /actions\/deploy-pages/);
+});
+
 test('legacy HTML fixtures are organized outside the app root', () => {
   for (const file of ['index.html', 'documentation.html', 'social.html', 'login.html']) {
     assert.equal(exists(`legacy/pages/${file}`), true, file);

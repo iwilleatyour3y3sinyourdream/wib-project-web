@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 
 type Track = { id: 'happy' | 'rpg'; label: string; src: string };
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const tracks: Track[] = [
-  { id: 'happy', label: 'Happy Adventure Loop', src: '/audio/happy-adventure-loop.mp3' },
-  { id: 'rpg', label: 'Melodic RPG Chiptune', src: '/audio/rpg-chiptune-01.ogg' },
+  { id: 'happy', label: 'Happy Adventure Loop', src: `${basePath}/audio/happy-adventure-loop.mp3` },
+  { id: 'rpg', label: 'Melodic RPG Chiptune', src: `${basePath}/audio/rpg-chiptune-01.ogg` },
 ];
 
 export function GameBgm({ playing }: { playing: boolean }) {
