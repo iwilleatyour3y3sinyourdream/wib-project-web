@@ -12,7 +12,12 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
+
+env:
+  GITHUB_PAGES: "true"
+  NEXT_PUBLIC_BASE_PATH: /wib-project-web
+  NEXT_PUBLIC_STATIC_EXPORT: "true"
 
 jobs:
   build:
@@ -20,17 +25,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Install dependencies
-        run: npm install
-      - name: Build static site
+        run: npm ci
+      - name: Build Next.js static export
         run: npm run build
-        env:
-          GITHUB_PAGES: true
-          NEXT_PUBLIC_BASE_PATH: /wib-project-web
+      - name: Verify static export
+        shell: bash
+        run: test -f out/index.html && test -d out/_next
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
