@@ -1,9 +1,9 @@
 const links = [
-  ['/', 'Home'],
-  ['/dokumentasi', 'Dokumentasi'],
-  ['/sosial', 'Sosial'],
-  ['/coratcoret', 'Coratcoret'],
-  ['/game', 'Game'],
+  ['/', '⌂ Home'],
+  ['/dokumentasi', '▤ Dokumentasi'],
+  ['/sosial', '☻ Sosial'],
+  ['/coratcoret', '✎ Coratcoret'],
+  ['/game', '★ tangkapbintang.exe'],
   ['/akun', 'Akun'],
 ] as const;
 
